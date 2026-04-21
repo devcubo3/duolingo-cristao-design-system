@@ -1,0 +1,396 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+:root {
+  /* ─── Core Brand ─── */
+  --duo-green:        #58cc02;
+  --duo-green-dark:   #58a700;
+  --duo-green-light:  #d7ffb8;
+
+  /* ─── UI Colors ─── */
+  --duo-blue:         #1cb0f6;
+  --duo-blue-dark:    #0095d9;
+  --duo-blue-light:   #ddf4ff;
+
+  --duo-yellow:       #ffc715;
+  --duo-orange:       #ff9600;
+  --duo-red:          #ff4b4b;
+  --duo-red-dark:     #ea2b2b;
+  --duo-purple:       #a560e8;
+  --duo-purple-dark:  #7b36a8;
+  --duo-pink:         #ff86d0;
+
+  /* ─── Neutrals ─── */
+  --duo-white:        #ffffff;
+  --duo-snow:         #f7f7f7;
+  --duo-border:       #e5e5e5;
+  --duo-gray-100:     #f0f0f0;
+  --duo-gray-200:     #d5d5d5;
+  --duo-gray-400:     #afafaf;
+  --duo-gray-600:     #6f6f6f;
+  --duo-dark:         #3c3c3c;
+  --duo-darker:       #1f1f1f;
+
+  /* ─── Semantic ─── */
+  --duo-success:      var(--duo-green);
+  --duo-error:        var(--duo-red);
+  --duo-warning:      var(--duo-orange);
+  --duo-info:         var(--duo-blue);
+}
+
+@theme inline {
+  --color-duo-green:        var(--duo-green);
+  --color-duo-green-dark:   var(--duo-green-dark);
+  --color-duo-blue:         var(--duo-blue);
+  --color-duo-yellow:       var(--duo-yellow);
+  --color-duo-orange:       var(--duo-orange);
+  --color-duo-red:          var(--duo-red);
+  --color-duo-purple:       var(--duo-purple);
+  --color-duo-snow:         var(--duo-snow);
+  --color-duo-dark:         var(--duo-dark);
+  --font-duo: 'Nunito', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { overflow-x: hidden; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background-color: var(--duo-snow);
+  color: var(--duo-dark);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root { min-height: 100vh; }
+
+/* ─── Buttons ─── */
+.duo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: 16px;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 13px 24px;
+  position: relative;
+  transition: filter 0.1s, transform 0.1s;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  text-decoration: none;
+}
+
+/* raised 3-D effect */
+.duo-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 4px 0 0 var(--btn-shadow, rgba(0,0,0,0.25));
+  pointer-events: none;
+}
+
+.duo-btn:active {
+  transform: translateY(3px);
+}
+.duo-btn:active::after {
+  box-shadow: 0 1px 0 0 var(--btn-shadow, rgba(0,0,0,0.25));
+}
+
+.duo-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Green */
+.duo-btn-green {
+  background: linear-gradient(to bottom, #78e000 0%, #58cc02 100%);
+  color: white;
+  --btn-shadow: #58a700;
+}
+.duo-btn-green:hover { filter: brightness(1.05); }
+
+/* Blue */
+.duo-btn-blue {
+  background: var(--duo-blue);
+  color: white;
+  --btn-shadow: var(--duo-blue-dark);
+}
+.duo-btn-blue:hover { filter: brightness(1.05); }
+
+/* Red */
+.duo-btn-red {
+  background: var(--duo-red);
+  color: white;
+  --btn-shadow: var(--duo-red-dark);
+}
+
+/* Yellow */
+.duo-btn-yellow {
+  background: var(--duo-yellow);
+  color: white;
+  --btn-shadow: #e6a800;
+}
+
+/* Ghost / Outline */
+.duo-btn-outline {
+  background: white;
+  color: var(--duo-green);
+  border: 2.5px solid var(--duo-border);
+  --btn-shadow: var(--duo-border);
+}
+.duo-btn-outline:hover {
+  border-color: var(--duo-green);
+  color: var(--duo-green);
+}
+
+/* Ghost dark */
+.duo-btn-ghost {
+  background: transparent;
+  color: var(--duo-gray-600);
+  --btn-shadow: transparent;
+}
+.duo-btn-ghost::after { box-shadow: none; }
+.duo-btn-ghost:hover { background: var(--duo-gray-100); }
+
+/* Size variants */
+.duo-btn-sm { padding: 9px 16px; font-size: 13px; border-radius: 12px; }
+.duo-btn-lg { padding: 16px 32px; font-size: 17px; border-radius: 18px; }
+.duo-btn-xl { padding: 20px 40px; font-size: 19px; border-radius: 20px; }
+
+/* ─── Inputs ─── */
+.duo-input-wrap { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+
+.duo-label {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--duo-gray-600);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.duo-input {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 14px;
+  border: 2.5px solid var(--duo-border);
+  background: white;
+  font-family: 'Nunito', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--duo-dark);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  appearance: none;
+}
+.duo-input::placeholder { color: var(--duo-gray-400); font-weight: 600; }
+.duo-input:focus {
+  border-color: var(--duo-blue);
+  box-shadow: 0 0 0 3px rgba(28,176,246,0.18);
+}
+.duo-input.duo-input-error {
+  border-color: var(--duo-red);
+  box-shadow: 0 0 0 3px rgba(255,75,75,0.15);
+}
+.duo-input.duo-input-success {
+  border-color: var(--duo-green);
+  box-shadow: 0 0 0 3px rgba(88,204,2,0.15);
+}
+.duo-input-with-icon { padding-left: 44px; }
+.duo-input-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--duo-gray-400);
+  pointer-events: none;
+  display: flex;
+}
+.duo-input-wrapper { position: relative; width: 100%; }
+
+.duo-helper { font-size: 13px; font-weight: 600; color: var(--duo-gray-400); }
+.duo-error-msg { font-size: 13px; font-weight: 700; color: var(--duo-red); display: flex; align-items: center; gap: 4px; }
+
+/* Select */
+.duo-select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23afafaf' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 44px;
+  cursor: pointer;
+}
+
+/* ─── Card ─── */
+.duo-card {
+  background: white;
+  border-radius: 20px;
+  border: 2.5px solid var(--duo-border);
+  box-shadow: 0 4px 0 0 var(--duo-border);
+  overflow: hidden;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.duo-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 0 var(--duo-border);
+}
+.duo-card-selected {
+  border-color: var(--duo-blue);
+  box-shadow: 0 4px 0 0 var(--duo-blue-dark);
+}
+.duo-card-correct {
+  border-color: var(--duo-green);
+  box-shadow: 0 4px 0 0 var(--duo-green-dark);
+  background: var(--duo-green-light);
+}
+.duo-card-wrong {
+  border-color: var(--duo-red);
+  box-shadow: 0 4px 0 0 var(--duo-red-dark);
+  background: #ffe0e0;
+}
+
+/* ─── Badge ─── */
+.duo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ─── Progress Bar ─── */
+.duo-progress-track {
+  height: 16px;
+  background: var(--duo-gray-100);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 2px solid var(--duo-border);
+}
+.duo-progress-fill {
+  height: 100%;
+  background: linear-gradient(to right, #78e000, #58cc02);
+  border-radius: 999px;
+  transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+}
+.duo-progress-fill::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 6px;
+  right: 6px;
+  height: 4px;
+  background: rgba(255,255,255,0.4);
+  border-radius: 999px;
+}
+
+/* ─── XP / Streak chip ─── */
+.duo-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 15px;
+  border: 2px solid transparent;
+}
+
+/* ─── Modal ─── */
+.duo-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 100;
+  padding: 0;
+}
+@media (min-width: 600px) {
+  .duo-modal-overlay { align-items: center; padding: 16px; }
+}
+.duo-modal {
+  background: white;
+  border-radius: 24px 24px 0 0;
+  width: 100%;
+  max-width: 480px;
+  padding: 28px 24px 36px;
+  position: relative;
+  box-shadow: 0 -4px 40px rgba(0,0,0,0.15);
+}
+@media (min-width: 600px) {
+  .duo-modal { border-radius: 24px; padding: 32px; }
+}
+
+/* ─── Toast ─── */
+.duo-toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  border-left: 5px solid transparent;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+  font-weight: 700;
+  font-size: 15px;
+  min-width: 280px;
+  max-width: 380px;
+  animation: duo-slide-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes duo-slide-in {
+  from { transform: translateX(110%); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+/* ─── Avatar ─── */
+.duo-avatar {
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 3px solid var(--duo-border);
+}
+
+/* ─── Lesson result banner ─── */
+.duo-result-correct {
+  background: var(--duo-green-light);
+  border-top: 3px solid var(--duo-green);
+  padding: 20px 24px;
+}
+.duo-result-wrong {
+  background: #ffe0e0;
+  border-top: 3px solid var(--duo-red);
+  padding: 20px 24px;
+}
+
+/* ─── Animations ─── */
+@keyframes duo-pop {
+  0%   { transform: scale(0.8); opacity: 0; }
+  70%  { transform: scale(1.08); }
+  100% { transform: scale(1);   opacity: 1; }
+}
+@keyframes duo-shake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-8px); }
+  40%       { transform: translateX(8px); }
+  60%       { transform: translateX(-5px); }
+  80%       { transform: translateX(5px); }
+}
+@keyframes duo-bounce {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+.animate-duo-pop    { animation: duo-pop   0.35s cubic-bezier(0.34,1.56,0.64,1); }
+.animate-duo-shake  { animation: duo-shake 0.4s ease; }
+.animate-duo-bounce { animation: duo-bounce 0.6s ease infinite; }
